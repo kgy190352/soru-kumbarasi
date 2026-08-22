@@ -1,36 +1,61 @@
-import { API_URL } from '../constants/config';
+import { API_URL, FALLBACK_API_URL, IS_LOCAL_API } from '../constants/config';
 
-/* Hatalari AYIRT EDILEBILIR hale getirir:
-     - "Sunucuya ulasilamadi"  -> ag/adres/CORS sorunu
-     - "HTTP 422 ..."          -> istek sunucuya ULASTI ama govde hatali
-   Bu ayrim olmadan iki cok farkli sorun ayni mesaji veriyordu. */
-export async function apiFetch(path, options = {}, timeoutMs = 20000) {
+/* Gelistirmede API adresi Metro'nun IP'sinden turetilir (yerel Mac).
+   O sunucu kapaliysa istek olurdu; artik bir kez BULUT adresine
+   yeniden deneniyor ve calisan adres hatirlaniyor. Boylece:
+     - Yerel backend aciksa  -> hizli, yereli kullanir
+     - Kapaliysa             -> sessizce buluta doner
+   Yayinlanan surumde zaten dogrudan bulut adresi kullanilir. */
+let activeBase = API_URL;
+
+export function getActiveApiBase() {
+  return activeBase;
+}
+
+async function rawFetch(base, path, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let res;
   try {
-    res = await fetch(`${API_URL}${path}`, { ...options, signal: controller.signal });
-  } catch (e) {
+    return await fetch(`${base}${path}`, { ...options, signal: controller.signal });
+  } finally {
     clearTimeout(timer);
-    const err = new Error(
-      e.name === 'AbortError'
-        ? `Zaman aşımı (${timeoutMs / 1000} sn) — sunucu yanıt vermedi`
-        : 'Sunucuya ulaşılamadı (ağ / adres / CORS)'
-    );
-    err.kind = 'network';
-    throw err;
   }
-  clearTimeout(timer);
+}
 
-  if (!res.ok) {
-    let detail = '';
+export async function apiFetch(path, options = {}, timeoutMs = 20000) {
+  const bases = [activeBase];
+  if (IS_LOCAL_API && activeBase !== FALLBACK_API_URL) bases.push(FALLBACK_API_URL);
+
+  let lastNetworkError = null;
+
+  for (const base of bases) {
+    let res;
     try {
-      detail = (await res.text()).slice(0, 200);
-    } catch (e) { /* govde okunamadi */ }
-    const err = new Error(`HTTP ${res.status}${detail ? ` — ${detail}` : ''}`);
-    err.kind = 'http';
-    err.status = res.status;
-    throw err;
+      res = await rawFetch(base, path, options, timeoutMs);
+    } catch (e) {
+      lastNetworkError =
+        e.name === 'AbortError'
+          ? new Error(`Zaman aşımı (${timeoutMs / 1000} sn) — ${base}`)
+          : new Error(`Sunucuya ulaşılamadı — ${base}`);
+      continue; // sonraki adresi dene
+    }
+
+    activeBase = base; // calisan adresi hatirla
+
+    if (!res.ok) {
+      let detail = '';
+      try {
+        detail = (await res.text()).slice(0, 200);
+      } catch (e) { /* govde okunamadi */ }
+      const err = new Error(`HTTP ${res.status}${detail ? ` — ${detail}` : ''}`);
+      err.kind = 'http';
+      err.status = res.status;
+      throw err;
+    }
+    return res.json();
   }
-  return res.json();
+
+  const err = lastNetworkError || new Error('Sunucuya ulaşılamadı');
+  err.kind = 'network';
+  throw err;
 }

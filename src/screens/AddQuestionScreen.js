@@ -15,9 +15,10 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { getActiveApiBase } from '../api/client';
 import { predictFromPhoto, sendTrainingFeedback } from '../api/ocrService';
 import { COLORS } from '../constants/colors';
-import { API_URL, TIER_CONFIG, TIER_ORDER } from '../constants/config';
+import { TIER_CONFIG, TIER_ORDER } from '../constants/config';
 import { ERROR_TAGS } from '../constants/errorTags';
 import { getSubjects, getTopics, isVerified, topicStats } from '../constants/examData';
 import { useProfileStore } from '../store/useProfileStore';
@@ -323,7 +324,7 @@ export default function AddQuestionScreen() {
           <View style={styles.flex1}>
             <Text style={styles.aiSub}>AI tahmini yapılamadı — elle seçerek devam edebilirsin.</Text>
             <Text style={styles.aiErrDetail}>{aiError.message}</Text>
-            <Text style={styles.aiErrDetail}>Adres: {API_URL}</Text>
+            <Text style={styles.aiErrDetail}>Adres: {getActiveApiBase()}</Text>
           </View>
         </View>
       ) : null}

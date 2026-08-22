@@ -37,10 +37,24 @@ STOPWORDS = {
     "sayi", "tam", "toplam", "carpim", "esit", "esittir", "buyuk",
     "kucuk", "pozitif", "negatif", "kac", "kacinci", "bulun",
     "yapi", "yapilan", "olusan", "ozellik", "ozellikleri", "ilgili",
+    # "alan" hem matematikte (yuzey olcusu) hem "Felsefe Alani" konu
+    # adinda geciyordu; geometri sorulari felsefeye kayiyordu. Ayni
+    # sekilde "birim" -> "Derisim Birimleri". Bunlar ayirt edici degil.
+    "alan", "alani", "alanlari", "birim", "birimi", "birimleri",
+    "deger", "degeri", "degerleri", "sekil", "sekli", "durum", "durumu",
+    "olcu", "olcusu", "dir", "olur", "verilmistir",
+    # "bolge" geometride "tarali bolgenin alani" olarak gecer;
+    # cografyadaki "Bolge" konularina kayiyordu.
+    "bolge", "bolgesi", "bolgenin", "bolgeler", "proje", "projeleri",
 }
 
 # Konu adinin kendisi yetmediginde ayirt ediciligi artiran kok/ifadeler.
 TOPIC_TERMS = {
+    "Felsefe Alanı": ["felsefe nedir", "filozof", "felsefi dusunce", "felsefenin islevi", "felsefeye"],
+    "Derişim Birimleri": ["derisim", "molarite", "molalite", "ppm", "kutlece yuzde"],
+    "Açılar ve Üçgenler": ["ucgen", "dik ucgen", "hipotenus", "ikizkenar", "eskenar", "aci ortay", "kenarortay"],
+    "Açı Kenar Bağlantıları": ["hipotenus", "pisagor", "aci kenar", "kosinus teoremi"],
+    "Üçgende Alan ve Benzerlik": ["ucgende benzerlik", "benzerlik orani", "yukseklik"],
     "Fonksiyonel Gruplar": ["alkol", "eter", "ester", "karboksil", "aldehit", "keton", "organik"],
     "Toplumsal Yapı": ["toplumsal yapi", "sosyal tabaka", "toplumsal degisme"],
     "Polinomlar": ["polinom", "p(x)", "q(x)", "katsayilar", "sabit terim", "derece", "carpanlarina"],
@@ -143,6 +157,88 @@ def _content_tokens(text: str, min_len: int = 4):
     return [t for t in _tokens(text) if len(t) >= min_len and t not in STOPWORDS]
 
 
+# =====================================================================
+# ALAN (DOMAIN) TESPITI
+#
+# NEDEN: Tek tek kelime elemek yetmiyordu. "alan", "birim", "bolge"
+# gibi kelimeler hem matematikte hem sosyal bilimlerde geciyor ve
+# geometri sorulari cografya/felsefe konularina kayiyordu.
+#
+# COZUM: Metnin hangi ALANA ait oldugunu once kabaca belirle
+# (matematik / turkce / fen / sosyal), sonra o alana ait OLMAYAN
+# derslerin puanini sert bicimde dusur. Boylece tek bir ortak kelime
+# yuzunden bambaska bir derse savrulmak imkansiz hale gelir.
+# =====================================================================
+
+DOMAIN_MARKERS = {
+    "matematik": [
+        "ucgen", "aci", "kenar", "hipotenus", "cember", "daire", "kare",
+        "dikdortgen", "cokgen", "yamuk", "prizma", "kure", "koni", "silindir",
+        "denklem", "fonksiyon", "integral", "turev", "limit", "logaritma",
+        "polinom", "matris", "vektor", "olasilik", "permutasyon", "kombinasyon",
+        "kesir", "rasyonel", "asal", "bolen", "kalan", "carpan", "us", "kok",
+        "kactir", "hesaplayiniz", "esitligi", "esitsizlik", "grafik", "koordinat",
+        "sin", "cos", "tan", "log", "pisagor", "cevresi", "hacmi", "cm", "dik",
+    ],
+    "turkce": [
+        "parca", "parcada", "parcanin", "yazar", "cumle", "cumlede", "sozcuk",
+        "sozcugun", "anlatim", "paragraf", "noktalama", "yazim", "virgul",
+        "fiilimsi", "ozne", "yuklem", "tumlec", "tamlama", "edebiyat", "siir",
+        "roman", "oyku", "mecaz", "deyim", "atasozu", "vurgu", "dize",
+    ],
+    "fen": [
+        "hucre", "atom", "molekul", "element", "bilesik", "tepkime", "cozelti",
+        "asit", "baz", "mol", "gen", "kromozom", "protein", "enzim", "dna",
+        "kuvvet", "ivme", "enerji", "isi", "sicaklik", "basinc", "dalga",
+        "akim", "gerilim", "direnc", "manyetik", "isik", "mercek", "ayna",
+        "fotosentez", "solunum", "kalitim", "ekosistem", "periyodik",
+    ],
+    "sosyal": [
+        "tarih", "osmanli", "devlet", "antlasma", "savas", "padisah", "sultan",
+        "iklim", "yagis", "nufus", "goc", "harita", "olcek", "cografi",
+        "felsefe", "filozof", "ahlak", "varlik", "bilgi felsefesi",
+        "ayet", "peygamber", "islam", "ibadet", "inanc", "medeniyet",
+        "cumhuriyet", "inkilap", "ataturk", "mecliss", "anayasa",
+    ],
+}
+
+SUBJECT_DOMAIN = {
+    "Matematik": "matematik", "Geometri": "matematik",
+    "Türkçe": "turkce", "Türk Dili ve Edebiyatı": "turkce", "Edebiyat": "turkce",
+    "Fizik": "fen", "Kimya": "fen", "Biyoloji": "fen", "Fen Bilimleri": "fen",
+    "Tarih": "sosyal", "Coğrafya": "sosyal", "Felsefe": "sosyal",
+    "Felsefe Grubu": "sosyal", "Din Kültürü": "sosyal", "Sosyal Bilimler": "sosyal",
+}
+
+# Farkli alandaki derslerin puani bu carpanla dusurulur.
+CROSS_DOMAIN_PENALTY = 0.15
+# Alan tespiti icin gereken en az isaret sayisi (gurultuye karsi).
+DOMAIN_MIN_HITS = 2
+# Ust alanin ikinciye gore bu kat ustunlugu varsa "belirgin" sayilir.
+DOMAIN_DOMINANCE = 1.6
+
+
+def detect_domain(text: str):
+    """Metnin alanini dondurur; belirgin degilse None."""
+    prefixes = _text_prefixes(text)
+    scores = {}
+    for domain, markers in DOMAIN_MARKERS.items():
+        hits = 0
+        for m in markers:
+            toks = [t[:STEM_LEN] for t in _tokens(m) if len(t) >= 2]
+            if toks and all(t in prefixes for t in toks):
+                hits += 1
+        scores[domain] = hits
+    ranked = sorted(scores.items(), key=lambda kv: -kv[1])
+    top, top_hits = ranked[0]
+    second_hits = ranked[1][1] if len(ranked) > 1 else 0
+    if top_hits < DOMAIN_MIN_HITS:
+        return None
+    if second_hits > 0 and top_hits < second_hits * DOMAIN_DOMINANCE:
+        return None
+    return top
+
+
 def build_label_terms():
     """Her 'EXAM|DERS|KONU' etiketi icin agirlikli kok listesi uretir.
 
@@ -218,10 +314,12 @@ EVIDENCE_SCALE = 9.0
 
 
 def lexical_scores(text: str, weighted_terms):
-    """Metin ile etiket kokleri arasindaki ortusmeyi 0..1 arasi puanlar."""
+    """Metin ile etiket kokleri arasindaki ortusmeyi 0..1 arasi puanlar.
+    Metnin alani belirginse, baska alandaki dersler agir sekilde cezalandirilir."""
     import math
 
     prefixes = _text_prefixes(text)
+    domain = detect_domain(text)
     scores = {}
     for label, (terms, norm) in weighted_terms.items():
         hit = 0.0
@@ -229,7 +327,13 @@ def lexical_scores(text: str, weighted_terms):
             if stem in prefixes:
                 hit += w
         saturation = 1.0 - math.exp(-hit / EVIDENCE_SCALE)
-        scores[label] = (hit / norm) * saturation
+        score = (hit / norm) * saturation
+        if domain is not None:
+            subject = label.split("|")[1]
+            subj_domain = SUBJECT_DOMAIN.get(subject)
+            if subj_domain is not None and subj_domain != domain:
+                score *= CROSS_DOMAIN_PENALTY
+        scores[label] = score
     mx = max(scores.values()) if scores else 0.0
     if mx > 0:
         for k in scores:

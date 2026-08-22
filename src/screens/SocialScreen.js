@@ -12,9 +12,10 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { getActiveApiBase } from '../api/client';
 import * as api from '../api/socialService';
 import { COLORS } from '../constants/colors';
-import { API_URL, TIER_CONFIG } from '../constants/config';
+import { TIER_CONFIG } from '../constants/config';
 import { useQuestionStore } from '../store/useQuestionStore';
 import { useSocialStore } from '../store/useSocialStore';
 import { todayStr } from '../utils/dateUtils';
@@ -39,7 +40,7 @@ function ErrorNote({ show }) {
     <View style={styles.errCard}>
       <MaterialCommunityIcons name="server-off" size={15} color={COLORS.red} />
       <Text style={styles.errText}>
-        Sunucuya ulaşılamadı. Denenen adres: {API_URL}
+        Sunucuya ulaşılamadı. Denenen adres: {getActiveApiBase()}
       </Text>
     </View>
   );

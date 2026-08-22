@@ -36,6 +36,11 @@ function resolveApiUrl() {
 
 export const API_URL = resolveApiUrl();
 
+/* Gelistirme sirasinda yereldeki sunucu kapaliysa buluta dusmek icin.
+   client.js bunu otomatik kullanir; sen bir sey yapmazsin. */
+export const FALLBACK_API_URL = PROD_API_URL;
+export const IS_LOCAL_API = API_URL !== PROD_API_URL;
+
 export const TIER_CONFIG = {
   kritik: { label: 'Kritik Tekrar', days: 5, colorKey: 'gold', dimKey: 'goldDim', icon: 'fire' },
   onemli: { label: 'Önemli Tekrar', days: 10, colorKey: 'silver', dimKey: 'silverDim', icon: 'lightning-bolt' },
