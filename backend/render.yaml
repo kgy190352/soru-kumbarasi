@@ -1,0 +1,22 @@
+# Render.com alternatifi
+# Not: Render'da kalici disk ucretli planlarda vardir. Ucretsiz planda
+# SQLite her dagitimda SIFIRLANIR - sadece deneme icin kullan.
+services:
+  - type: web
+    name: soru-kumbarasi-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SK_DATA_DIR
+        value: /data
+      - key: SK_ENABLE_OCR
+        value: "0"          # starter plan 512MB: OCR kapali basla
+      - key: SK_ALLOWED_ORIGINS
+        value: "*"
+    disk:
+      name: sk-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,16 @@
+export const COLORS = {
+  bg: '#101a2c',
+  surface: '#17223a',
+  surface2: '#1e2c48',
+  border: '#2c3b5c',
+  text: '#eee9dc',
+  textDim: '#93a0bd',
+  gold: '#e3b23c',
+  goldDim: '#4a3e22',
+  silver: '#aebbd6',
+  silverDim: '#2d3a52',
+  bronze: '#c17a4e',
+  bronzeDim: '#3d2c22',
+  mint: '#4fd1ae',
+  red: '#e07a6f',
+};

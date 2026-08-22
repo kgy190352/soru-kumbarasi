@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası — Soru Kumbarası</title><style>
+  :root{--bg:#101a2c;--surface:#17223a;--border:#2c3b5c;--text:#eee9dc;--dim:#93a0bd;--gold:#e3b23c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px 16px}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;margin:32px 0 10px;color:var(--gold)}
+  h3{font-size:15px;margin:20px 0 6px}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:28px}
+  p,li{color:var(--text)} ul{padding-left:20px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface);color:var(--gold)}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0}
+  .warn{border-color:var(--gold)}
+  a{color:var(--gold)} footer{margin-top:40px;color:var(--dim);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+  code{background:var(--surface);padding:2px 6px;border-radius:4px;font-size:14px}
+</style></head><body><main>
+<h1>Gizlilik Politikası</h1>
+<p class="sub">Son güncelleme: 10 Ağustos 2026</p>
+
+<div class="box warn">
+<strong>Özet:</strong> Sorularının, fotoğraflarının ve çalışma geçmişinin tamamı
+<strong>senin telefonunda</strong> kalır. Hesap açman, e-posta veya telefon numarası
+vermen gerekmez. Sunucuya yalnızca sosyal özellikleri <em>kendin açtığında</em> ve
+yalnızca gerekli olan veri gider. Her şeyi uygulama içinden tek dokunuşla silebilirsin.
+</div>
+
+<h2>1. Kimiz</h2>
+<p>Soru Kumbarası, YKS'ye hazırlanan öğrenciler için geliştirilmiş bir mobil uygulamadır.
+Veri sorumlusu: uygulamanın geliştiricisi. İletişim: <a href="mailto:kgy190352@gmail.com">kgy190352@gmail.com</a></p>
+
+<h2>2. Sadece telefonunda kalan veriler</h2>
+<p>Aşağıdakiler cihazının yerel depolamasında tutulur ve <strong>hiçbir zaman
+sunucuya gönderilmez</strong>:</p>
+<ul>
+  <li>Kumbarana eklediğin sorular, çektiğin fotoğraflar ve notların</li>
+  <li>Deneme sonuçların, netlerin ve sıralama tahmini için girdiğin bilgiler</li>
+  <li>Tekrar geçmişin, SM-2 algoritma verileri, seri (streak) kayıtların</li>
+  <li>Hata etiketlerin ve konu analizi sonuçların</li>
+</ul>
+<p>Uygulamayı silersen bu veriler de silinir. Bulut yedeği almayız.</p>
+
+<h2>3. Sunucuya gönderilen veriler</h2>
+
+<h3>3.1. Yapay zeka ile konu tahmini</h3>
+<p>"Ekle" ekranında bir soru fotoğrafı çektiğinde, fotoğraf konusunu tahmin
+edebilmek için sunucumuza gönderilir. Sunucu görseldeki metni okur, konuyu tahmin eder
+ve sonucu döner.</p>
+<p><strong>Fotoğrafın sunucuda saklanmaz.</strong> Yalnızca istek süresince bellekte
+işlenir, yanıt döndükten sonra silinir.</p>
+<p>Soruyu kaydettiğinde, modelin zamanla daha isabetli olması için
+<em>okunan metin</em> ve <em>senin seçtiğin ders/konu</em> saklanır. Bu kayıtta seni
+tanımlayan hiçbir bilgi bulunmaz.</p>
+
+<h3>3.2. Sosyal özellikler (tamamen isteğe bağlı)</h3>
+<p>"Arkadaşlar" sekmesini kullanmazsan bu bölümdeki hiçbir veri gönderilmez.</p>
+<table>
+<tr><th>Veri</th><th>Ne zaman gönderilir</th><th>Neden</th></tr>
+<tr><td>6 haneli paylaşım kodun</td><td>Sosyal özellikleri kullandığında</td><td>Seni kimliğinle değil, rastgele bir kodla temsil etmek için</td></tr>
+<tr><td>Takma adın</td><td>Sen yazarsan (boş bırakabilirsin)</td><td>Sıralamada görünmek için</td></tr>
+<tr><td>Seri sayıların, toplam ve öğrenilen soru adedi, bugünkü tekrar sayın</td><td>Sıralama veya oda kullandığında</td><td>Liderlik tablosu ve oda hedefi</td></tr>
+<tr><td>Ders / konu / seviye başlıkları</td><td>"Kumbaramı Paylaş" dediğinde</td><td>Arkadaşının senin listeni görebilmesi</td></tr>
+<tr><td>Soru fotoğrafların</td><td><strong>Yalnızca</strong> "Fotoğraflarımı da paylaş" anahtarını açarsan</td><td>Paylaşımın görsel içermesi</td></tr>
+<tr><td>Oda kodu ve üyelik bilgin</td><td>Bir odaya katıldığında</td><td>Ortak hedef takibi</td></tr>
+<tr><td>Şikayet kaydı</td><td>Bir paylaşımı şikayet ettiğinde</td><td>Kötüye kullanımı incelemek</td></tr>
+</table>
+
+<h2>4. Toplamadığımız veriler</h2>
+<ul>
+  <li>Ad, soyad, e-posta, telefon numarası, adres</li>
+  <li>Konum bilgisi</li>
+  <li>Cihaz kimliği veya reklam kimliği</li>
+  <li>Rehber, arama kaydı, diğer uygulamalara ait veriler</li>
+</ul>
+<p>Uygulamada reklam yoktur ve hiçbir veriyi üçüncü taraflara satmayız veya
+reklam amacıyla paylaşmayız. Analitik veya izleme aracı kullanmıyoruz.</p>
+
+<h2>5. İzinler ne için isteniyor</h2>
+<table>
+<tr><th>İzin</th><th>Amaç</th><th>Zorunlu mu</th></tr>
+<tr><td>Kamera</td><td>Soru fotoğrafı çekmek</td><td>Hayır — galeriden de seçebilir veya fotoğrafsız ekleyebilirsin</td></tr>
+<tr><td>Fotoğraflar</td><td>Galeriden soru görseli seçmek</td><td>Hayır</td></tr>
+<tr><td>Bildirimler</td><td>Tekrar zamanı geldiğinde hatırlatmak</td><td>Hayır</td></tr>
+<tr><td>İnternet</td><td>Yapay zeka tahmini ve sosyal özellikler</td><td>Sadece bu özellikler için</td></tr>
+</table>
+
+<h2>6. Verilerin nerede tutuluyor</h2>
+<p>Sunucumuz Fly.io altyapısında, <strong>Frankfurt (Almanya)</strong> bölgesinde
+barındırılır. Veriler Avrupa Birliği sınırları içinde işlenir.</p>
+
+<h2>7. Ne kadar süre saklanır</h2>
+<ul>
+  <li><strong>Paylaşılan kumbara:</strong> Sen "Paylaşımı durdur" diyene kadar.</li>
+  <li><strong>Profil ve seri istatistikleri:</strong> Sen silene kadar.</li>
+  <li><strong>Yapay zeka eğitim verisi:</strong> Süresiz — ancak bu kayıtlar
+      hiçbir şekilde seninle ilişkilendirilemez.</li>
+  <li><strong>Şikayet kayıtları:</strong> İnceleme tamamlanana kadar.</li>
+</ul>
+
+<h2>8. Haklarını nasıl kullanırsın</h2>
+<p>KVKK ve GDPR kapsamındaki haklarını kullanmak için:</p>
+<div class="box">
+<p><strong>Silme:</strong> Uygulamada <em>Arkadaşlar → Paylaş</em> ekranının altındaki
+<strong>"Sunucudaki verilerimi kalıcı olarak sil"</strong> düğmesine bas. Profilin,
+paylaşımın ve oda üyeliklerin anında silinir.</p>
+<p><strong>Erişim, düzeltme, itiraz:</strong> Paylaşım kodunu belirterek
+<a href="mailto:kgy190352@gmail.com">kgy190352@gmail.com</a> adresine yaz.</p>
+</div>
+
+<h2>9. 18 yaşından küçükler</h2>
+<div class="box warn">
+<p>Bu uygulama lise öğrencilerine yöneliktir ve kullanıcılarının önemli bir kısmı
+18 yaşından küçüktür. Bu nedenle:</p>
+<ul>
+  <li>Hesap açma, e-posta veya kimlik bilgisi verme zorunluluğu yoktur.</li>
+  <li>Sosyal özellikler <strong>varsayılan olarak kapalıdır</strong>; kullanıcının
+      açıkça açması gerekir.</li>
+  <li>Fotoğraf paylaşımı <strong>ayrıca onay ister</strong> ve varsayılanı kapalıdır.</li>
+  <li>Şikayet ve engelleme mekanizmaları uygulama içinde mevcuttur.</li>
+</ul>
+<p>18 yaşından küçüksen sosyal özellikleri kullanmadan önce ebeveyninden izin al.
+Ebeveynler, çocuklarının verilerinin silinmesini yukarıdaki iletişim adresinden
+talep edebilir.</p>
+</div>
+
+<h2>10. Güvenlik ve sınırlar</h2>
+<p>Sunucuyla iletişim HTTPS ile şifrelenir. Ancak dürüst olmak gerekirse:
+paylaşım kodları <strong>kimlik doğrulaması içermez</strong>. Kodunu bilen herkes
+paylaştığın içeriği görebilir. Kodunu tanımadığın kişilerle paylaşma ve
+paylaşımına kişisel bilgi içeren fotoğraf ekleme.</p>
+
+<h2>11. Değişiklikler</h2>
+<p>Bu politika güncellenirse bu sayfadaki tarih değişir. Önemli değişikliklerde
+uygulama içinde bilgilendirme yapılır.</p>
+
+<footer>
+Soru Kumbarası · <a href="index.html">Ana sayfa</a> · <a href="kosullar.html">Kullanım Koşulları</a>
+</footer>
+</main></body></html>

@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+models/
+app/data/social.db
+app/data/training_data.jsonl
+.env
+*.log
